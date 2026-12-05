@@ -16,7 +16,7 @@ patch_data_file_name = "patch_info.json"
 @dataclass
 class SMT4PatchInfo:
     seed: str
-    check_map: dict[str, str]
+    check_map: dict[str, SMT4Location]
 
     def to_json(self) -> bytes:
         return orjson.dumps(self)
@@ -25,10 +25,21 @@ class SMT4PatchInfo:
     def from_json(cls, json_data: bytes) -> SMT4PatchInfo:
         data = orjson.loads(json_data)
 
-        check_map = data["check_map"]
+        check_map = {key: SMT4Location.from_dict(value) for key, value in data["check_map"].items()}
         seed = data["seed"]
 
         return SMT4PatchInfo(seed, check_map)
+
+
+@dataclass
+class SMT4Location:
+    location_name: str
+    item_name: str
+    game_name: str
+
+    @classmethod
+    def from_dict(cls, data: dict) -> SMT4Location:
+        return SMT4Location(**data)
 
 
 class SMT4Patch(APProcedurePatch):

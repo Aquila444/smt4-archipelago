@@ -27,6 +27,6 @@ class Item(ABC):
 
     def get_name_bytes(self, length: int) -> bytes:
         if self.original_name is not None and self.original_name.startswith(self.name):
-            return self.original_name.encode(encoding="shift_jis")
+            return self.original_name.encode(encoding="shift_jis", errors="replace")
         else:
             return create_name_entry(self.name, length)

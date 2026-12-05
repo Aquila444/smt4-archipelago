@@ -5,7 +5,7 @@ from typing import Any
 
 import orjson
 
-from ..config import parent_package
+from worlds.smt4 import data as data_package
 
 _NAME_PADDING = 32
 _NAME_PATTERN = re.compile(rb"[^\x00]+")
@@ -25,7 +25,7 @@ def extract_name_from_bytes(string_bytes: bytes) -> str:
 
 
 def create_name_entry(name: str, length: int) -> bytes:
-    name_bytes = name.encode(encoding="shift_jis")
+    name_bytes = name.encode(encoding="shift_jis", errors="replace")
 
     padding_length = min(length, _NAME_PADDING)
     name_padded = pad_bytes(name_bytes, padding_length)
@@ -37,7 +37,7 @@ def create_name_entry(name: str, length: int) -> bytes:
 
 
 def encode_string_with_padding(string: str, length: int) -> bytes:
-    name_bytes = string.encode(encoding="shift_jis")
+    name_bytes = string.encode(encoding="shift_jis", errors="replace")
 
     return pad_bytes(name_bytes, length)
 
@@ -47,8 +47,8 @@ def pad_bytes(string_bytes: bytes, length: int) -> bytes:
 
 
 def load_data_file(file_name: str, binary: bool = False, encoding: str = "utf-8") -> str | bytes:
-    path = os.path.join("/data", file_name)
-    data = get_data(parent_package.__name__, path)
+    path = os.path.join("/", file_name)
+    data = get_data(data_package.__name__, path)
 
     if not binary:
         return data.decode(encoding)

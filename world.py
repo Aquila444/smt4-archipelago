@@ -5,7 +5,7 @@ from worlds.AutoWorld import World
 from . import items, regions, locations, web_world, smt4_settings
 from . import options as smt4_options
 from .config import GAME_NAME
-from .smt4_patch import SMT4PatchInfo, SMT4Patch, patch_data_file_name
+from .smt4_patch import SMT4PatchInfo, SMT4Patch, SMT4Location, patch_data_file_name
 
 
 class SMT4World(World):
@@ -47,8 +47,8 @@ class SMT4World(World):
 
     def generate_output(self, output_directory: str) -> None:
         locations_to_items = {
-            location.name: location.item.name if location.item.player == self.player
-            else "AP Item" for location in self.get_locations()
+            location.name: SMT4Location(location.name, location.item.name, location.item.game)
+            for location in self.get_locations()
         }
 
         seed = str(self.multiworld.seed)

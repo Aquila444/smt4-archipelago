@@ -42,6 +42,7 @@ class ItemTable:
         self.tbb_table = tbb_table.to_empty_table()
         self.mbm = mbm
         self._id_to_item = {item.item_id: item for category in self.item_categories for item in category.items}
+        self._item_type_to_category = {category.item_type: category for category in self.item_categories}
 
     @staticmethod
     def load_from_rom() -> ItemTable:
@@ -105,6 +106,9 @@ class ItemTable:
 
     def get_item_by_id(self, item_id: int) -> Item:
         return self._id_to_item[item_id]
+
+    def get_category(self, category_type: ItemType) -> ItemCategory:
+        return self._item_type_to_category[category_type]
 
 
 @dataclass

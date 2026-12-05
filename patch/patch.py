@@ -2,26 +2,28 @@ from __future__ import annotations
 
 import asyncio
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from utils.utils import to_fullwidth
 from .rom import unpack_rom, build_rom
-from .. import items
-from .. import locations
-from .. import smt4_patch
 from ..game.items.consumables import Consumable, ItemIcon, ConsumableTarget, ConsumableEffect
-from ..game.items.item_table import item_table
+from ..game.items.gear import GearType, Weapon, TargetType, StatusEffect, Element, WeaponType
+from ..game.items.item_table import item_table, ItemType
 from ..game.shops.shop_table import shop_table
 from ..game.treasure.treasure import loot_table, LootLocation, LootDrop
+from .randomization import RandomizationTable, remote_ap_item_id, remote_ap_item_name
 
-ap_item_id = 15
-ap_item_name = "AP Item"
-
-
-def patch(rom_file_path: Path, patch_info: smt4_patch.SMT4PatchInfo, target_path: Path):
-    return asyncio.run(patch_inner(rom_file_path, patch_info, target_path))
+if TYPE_CHECKING:
+    from ..smt4_patch import SMT4PatchInfo
 
 
-async def patch_inner(rom_file_path: Path, patch_info: smt4_patch.SMT4PatchInfo, target_path: Path):
+def patch(rom_file_path: Path, patch_info: SMT4PatchInfo, target_path: Path):
+    randomization_table = RandomizationTable(patch_info)
+
+    return asyncio.run(patch_inner(rom_file_path, randomization_table, target_path))
+
+
+async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTable, target_path: Path):
     print("Unpacking rom.")
     await unpack_rom(rom_file_path)
 
@@ -30,8 +32,8 @@ async def patch_inner(rom_file_path: Path, patch_info: smt4_patch.SMT4PatchInfo,
     romfs_path = rom_file_path.parent / "ExtractedRomFS"
 
     patch_items(romfs_path)
-    patch_loot(romfs_path, patch_info)
-    patch_shops(romfs_path, patch_info)
+    patch_loot(romfs_path, randomization_table)
+    patch_shops(romfs_path, randomization_table)
 
     print("Finished applying patches.")
 
@@ -39,11 +41,12 @@ async def patch_inner(rom_file_path: Path, patch_info: smt4_patch.SMT4PatchInfo,
     await build_rom(rom_file_path, target_path)
 
 
-def patch_loot(romfs_path: Path, patch_info: smt4_patch.SMT4PatchInfo):
-    game_locations_to_items = get_game_id_map(patch_info, "treasure")
+def patch_loot(romfs_path: Path, randomization_table: RandomizationTable):
+    randomized_locations = randomization_table.get_locations_by_type("treasure")
     new_game_locations = {
-        location_id: map_loot_entry(int(location_id), item_id)
-        for location_id, item_id in game_locations_to_items.items()
+        randomized_location.game_location_id: map_loot_entry(int(randomized_location.game_location_id),
+                                                             randomized_location.game_item_id)
+        for randomized_location in randomized_locations
     }
 
     loot_table.locations = loot_table.locations | new_game_locations
@@ -57,45 +60,66 @@ def map_loot_entry(location_id: int, item_id: int) -> LootLocation:
 
 
 def patch_items(romfs_path: Path):
-    original_item = item_table.get_item_by_id(ap_item_id)
+    original_item = item_table.get_item_by_id(remote_ap_item_id)
 
     consumables = item_table.item_categories[1]
 
     description = to_fullwidth("Archipelago item from another player")
-    new_item = Consumable(ap_item_id, ap_item_name, None, description, "hpup", 0, 0, 0, 0, 1,
+    new_item = Consumable(remote_ap_item_id, remote_ap_item_name, None, description, "hpup", 0, 0, 0, 0, 1,
                           100, 50, 0, 0, 0,
                           ItemIcon.QUESTION_MARK, 0, ConsumableTarget.SINGLE, ConsumableEffect.NONE,
                           original_item.unknown_1, original_item.unknown_2, original_item.unknown_3,
                           original_item.unknown_4)
-    consumables.items[ap_item_id - 1] = new_item
+    consumables.items[remote_ap_item_id - 1] = new_item
 
     item_table.to_file(romfs_path)
 
 
-def patch_shops(romfs_path: Path, patch_info: smt4_patch.SMT4PatchInfo):
-    game_locations_to_items = get_game_id_map(patch_info, "shop")
+def patch_shops(romfs_path: Path, randomization_table: RandomizationTable):
+    randomized_locations = randomization_table.get_locations_by_type("shop")
 
-    for location_id, item_id in game_locations_to_items.items():
+    gear_items = item_table.get_category(ItemType.GEAR)
+    unused_item_names = {"予備枠", "？？？"}
+    unused_gear_items = ((index, item) for index, item in enumerate(gear_items.items) if item.name in unused_item_names)
+
+    for randomized_location in randomized_locations:
+        item_id = randomized_location.game_item_id
+        location_id = randomized_location.game_location_id
+        ap_item_name = randomized_location.ap_item_name
+        game_name = randomized_location.ap_game_name
+
+        if randomized_location.is_remote_item:
+            index, unused_item = next(unused_gear_items)
+            final_item_id = unused_item.item_id
+            shop_ap_item = create_shop_ap_item(final_item_id, game_name, ap_item_name)
+            gear_items.items[index] = shop_ap_item
+        else:
+            final_item_id = item_id
+
         shop_index, item_index = [int(value) for value in location_id.split("-")]
         shop_item = shop_table.get_shop_item(shop_index, item_index)
-        shop_item.item_id = item_id
+        shop_item.item_id = final_item_id
 
     shop_table.to_file(romfs_path)
+    item_table.to_file(romfs_path)
 
 
-def get_game_id_map(patch_info: smt4_patch.SMT4PatchInfo, location_type: str) -> dict[str, int]:
-    checks_map = patch_info.check_map
+def create_shop_ap_item(item_id: int, game_name: str, item_name: str):
+    if len(item_name) >= 16:
+        truncated_item_name = item_name[:13] + "..."
+    else:
+        truncated_item_name = item_name
 
-    ap_locations_to_game_id = {location.name: location.game_id for location in locations.locations if
-                               location.type == location_type}
-    ap_items_to_game_id = {item.name: item.game_id for item in items.items} | {ap_item_name: ap_item_id}
+    description = f"{game_name}: {item_name}"
+    full_width_description = to_fullwidth(description)
+    cleaned_description = full_width_description.encode(encoding="shift_jis", errors="ignore").decode(encoding="shift_jis", errors="ignore")
 
-    game_locations_to_items = {
-        ap_locations_to_game_id[location_name]: ap_items_to_game_id[item_name]
-        for (location_name, item_name) in checks_map.items() if ap_locations_to_game_id.get(location_name) is not None
-    }
-
-    return game_locations_to_items
+    return Weapon(item_id=item_id, name=truncated_item_name, original_name=None, description=cleaned_description,
+                  gear_type=GearType.MELEE, purchase_price=1000, sell_price=0,
+                  unknown_1=0, unknown_2=0, unknown_3=0, unknown_4=0, unknown_5=0, unknown_6=0, unknown_7=[0, 0, 0],
+                  unknown_8=0, unknown_9=0, unknown_10=0,
+                  damage=0, element=Element.ALMIGHTY, min_hits=0, max_hits=0, target_type=TargetType.SINGLE_ENEMY,
+                  hit_chance=0, status_effect=StatusEffect.NONE, status_chance=0, weapon_type=WeaponType.SWORD)
 
 
 if __name__ == '__main__':

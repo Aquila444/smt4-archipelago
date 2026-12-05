@@ -1,7 +1,5 @@
 from pathlib import Path
 
-from .. import smt4 as parent_package
-
 SOURCE_DIR = Path(__file__).resolve().parent
 BASE_DIR = SOURCE_DIR.parent.parent.parent
 DATA_DIR = SOURCE_DIR / "data"
