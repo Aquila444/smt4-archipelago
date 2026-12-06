@@ -1,16 +1,20 @@
 from __future__ import annotations
 
+import os
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 import orjson
 
+from patch.patch_output import PatchOutput
 from settings import get_settings
 from worlds.Files import APProcedurePatch
 from .config import GAME_NAME
 from .patch.patch import patch
 
 patch_data_file_name = "patch_info.json"
+patch_output_file_name = "patch_output.json"
 
 
 @dataclass
@@ -58,4 +62,23 @@ class SMT4Patch(APProcedurePatch):
         patch_data = self.get_file(patch_data_file_name)
         patch_info = SMT4PatchInfo.from_json(patch_data)
 
-        patch(rom_file_path, patch_info, target_path)
+        patch_output = patch(rom_file_path, patch_info, target_path)
+        patch_output_data = patch_output.to_json()
+        patch_file_path = os.path.splitext(target)[0] + self.patch_file_ending
+
+        with zipfile.ZipFile(patch_file_path, mode="a", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr(patch_output_file_name, patch_output_data)
+
+
+def get_patch_input(patch_file_path: str) -> SMT4PatchInfo:
+    with zipfile.ZipFile(patch_file_path, "r") as z:
+        patch_data = z.read(patch_data_file_name)
+
+        return SMT4PatchInfo.from_json(patch_data)
+
+
+def get_patch_output(patch_file_path: str) -> PatchOutput:
+    with zipfile.ZipFile(patch_file_path, "r") as z:
+        patch_data = z.read(patch_output_file_name)
+
+        return PatchOutput.from_json(patch_data)

@@ -33,15 +33,17 @@ class RandomizationTable:
         ap_game_name = location.game_name
 
         ap_location = ap_location_map[ap_location_name]
+        ap_location_id = ap_location.archipelago_id
         game_location_id = ap_location.game_id
         location_type = ap_location.type
 
         game_item = ap_item_map.get(ap_item_name)
         game_item_id = game_item.game_id if game_item else remote_ap_item_id
+        ap_item_id = game_item.archipelago_id if game_item else 0
 
         is_remote_item = game_item_id == remote_ap_item_id
 
-        return RandomizedLocationInfo(ap_location_name, ap_item_name, ap_game_name,
+        return RandomizedLocationInfo(ap_location_name, ap_location_id, ap_item_name, ap_item_id, ap_game_name,
                                       game_location_id, game_item_id, location_type, is_remote_item)
 
     def get_locations_by_type(self, location_type: str) -> list[RandomizedLocationInfo]:
@@ -51,7 +53,9 @@ class RandomizationTable:
 @dataclass
 class RandomizedLocationInfo:
     ap_location_name: str
+    ap_location_id: int
     ap_item_name: str
+    ap_item_id: int
     ap_game_name: str
     game_location_id: str
     game_item_id: int

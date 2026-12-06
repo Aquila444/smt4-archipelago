@@ -8,7 +8,6 @@ import Patch
 from CommonClient import get_base_parser, handle_url_arg
 from settings import get_settings
 
-
 def launch_smt4_client(*args: Sequence[str]) -> None:
     parser = get_base_parser()
     parser.add_argument("patch_file", default="", type=str, nargs="?", help="Path to an Archipelago patch file")
@@ -17,9 +16,9 @@ def launch_smt4_client(*args: Sequence[str]) -> None:
 
     launch_args = handle_url_arg(parser.parse_args(args))
 
-    patch_file = launch_args.patch_file
-    if patch_file != "":
-        metadata, output_file = Patch.create_rom_file(patch_file)
+    patch_file_path = launch_args.patch_file
+    if patch_file_path != "":
+        metadata, output_file = Patch.create_rom_file(patch_file_path)
 
     azahar_process = None
     try:

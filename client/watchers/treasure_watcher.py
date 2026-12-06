@@ -5,7 +5,6 @@ from ...smt_types import SmtLocation
 
 game_state_address = 0x8291b4c
 
-file_header_size = 128
 treasure_state_offset = 0x0000B080 + 52
 treasure_state_address = game_state_address + treasure_state_offset
 treasure_section_length = 160

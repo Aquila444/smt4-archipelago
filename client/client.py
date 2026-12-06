@@ -6,7 +6,9 @@ from typing import Any
 
 from CommonClient import ClientCommandProcessor, CommonContext, server_loop
 from .watchers.game_watcher import GameWatcher
+from .. import smt4_patch
 from ..config import GAME_NAME
+from ..patch.patch_output import PatchOutput
 
 
 class SMT4ClientCommandProcessor(ClientCommandProcessor):
@@ -24,9 +26,11 @@ class SMT4Context(CommonContext):
 
     highest_processed_item_index: int = 0
 
-    def __init__(self, server_address: str | None = None, password: str | None = None) -> None:
+    def __init__(self, patch_output: PatchOutput,
+                 server_address: str | None = None,
+                 password: str | None = None) -> None:
         super().__init__(server_address, password)
-        self.game_watcher = GameWatcher()
+        self.game_watcher = GameWatcher(patch_output)
 
     async def server_auth(self, password_requested: bool = False) -> None:
         if password_requested and not self.password:
@@ -60,7 +64,10 @@ class SMT4Context(CommonContext):
 
 
 async def main(args: Namespace) -> None:
-    ctx = SMT4Context(args.connect, args.password)
+    patch_file_path = args.patch_file
+    patch_output = smt4_patch.get_patch_output(patch_file_path)
+
+    ctx = SMT4Context(patch_output, args.connect, args.password)
     ctx.auth = args.name
 
     ctx.server_task = asyncio.create_task(server_loop(ctx), name="server loop")
