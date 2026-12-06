@@ -40,6 +40,7 @@ class SMT4Location:
     location_name: str
     item_name: str
     game_name: str
+    player_name: str
 
     @classmethod
     def from_dict(cls, data: dict) -> SMT4Location:

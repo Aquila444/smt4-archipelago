@@ -44,6 +44,7 @@ class ShopLocation:
     ap_item_name: str
     ap_item_id: int
     ap_game_name: str
+    ap_player_name: str
     game_location_id: str
     game_item_id: int
     is_remote_item: bool

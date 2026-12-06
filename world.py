@@ -46,8 +46,10 @@ class SMT4World(World):
         return items.get_random_filler_item_name(self)
 
     def generate_output(self, output_directory: str) -> None:
+        player_names = self.multiworld.player_name
+
         locations_to_items = {
-            location.name: SMT4Location(location.name, location.item.name, location.item.game)
+            location.name: SMT4Location(location.name, location.item.name, location.item.game, player_names[location.item.player])
             for location in self.get_locations()
         }
 

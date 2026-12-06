@@ -92,13 +92,13 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
         location_id = randomized_location.game_location_id
         ap_location_name = randomized_location.ap_location_name
         ap_item_name = randomized_location.ap_item_name
-        game_name = randomized_location.ap_game_name
+        player_name = randomized_location.ap_player_name
 
         is_remote_item = randomized_location.is_remote_item
         if is_remote_item:
             index, unused_item = next(unused_gear_items)
             final_item_id = unused_item.item_id
-            shop_ap_item = create_shop_ap_item(final_item_id, game_name, ap_item_name)
+            shop_ap_item = create_shop_ap_item(final_item_id, player_name, ap_item_name)
             gear_items.items[index] = shop_ap_item
         else:
             final_item_id = item_id
@@ -108,7 +108,7 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
         shop_item.item_id = final_item_id
 
         shop_randomization = ShopLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
-                                          randomized_location.ap_item_id, randomized_location.ap_game_name,
+                                          randomized_location.ap_item_id, randomized_location.ap_game_name, player_name,
                                           location_id, final_item_id, is_remote_item)
         shop_randomizations.append(shop_randomization)
 
@@ -118,13 +118,13 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
     return ShopRandomization(shop_randomizations)
 
 
-def create_shop_ap_item(item_id: int, game_name: str, item_name: str):
+def create_shop_ap_item(item_id: int, player_name: str, item_name: str):
     if len(item_name) >= 16:
         truncated_item_name = item_name[:13] + "..."
     else:
         truncated_item_name = item_name
 
-    description = f"{game_name}: {item_name}"
+    description = f"{player_name}: {item_name}"
     full_width_description = to_fullwidth(description)
     cleaned_description = full_width_description.encode(encoding="shift_jis", errors="ignore").decode(
         encoding="shift_jis", errors="ignore")

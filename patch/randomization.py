@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 remote_ap_item_id = 15
 remote_ap_item_name = "AP Item"
 
+
 class RandomizationTable:
 
     def __init__(self, patch_info: SMT4PatchInfo):
@@ -43,7 +44,8 @@ class RandomizationTable:
 
         is_remote_item = game_item_id == remote_ap_item_id
 
-        return RandomizedLocationInfo(ap_location_name, ap_location_id, ap_item_name, ap_item_id, ap_game_name,
+        return RandomizedLocationInfo(ap_location_name, ap_location_id, ap_item_name, ap_item_id,
+                                      ap_game_name, location.player_name,
                                       game_location_id, game_item_id, location_type, is_remote_item)
 
     def get_locations_by_type(self, location_type: str) -> list[RandomizedLocationInfo]:
@@ -57,6 +59,7 @@ class RandomizedLocationInfo:
     ap_item_name: str
     ap_item_id: int
     ap_game_name: str
+    ap_player_name: str
     game_location_id: str
     game_item_id: int
     location_type: str
