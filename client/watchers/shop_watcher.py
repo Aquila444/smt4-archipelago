@@ -19,7 +19,8 @@ async def shop_handler(previous_bytes: bytes, current_bytes: bytes,
     previous_state = [int.from_bytes(byte_value, "little") for byte_value in batched(previous_bytes, 2)]
     current_state = [int.from_bytes(byte_value, "little") for byte_value in batched(current_bytes, 2)]
 
-    shop_ap_item_ids = {randomization.game_item_id for randomization in shop_randomization.shop_locations}
+    shop_ap_item_ids = {randomization.game_item_id for randomization in shop_randomization.shop_locations
+                        if randomization.is_remote_item}
 
     updated_items = [(i + 1, v1, v2) for i, (v1, v2) in enumerate(zip(previous_state, current_state)) if
                      v1 == 0 and v2 > 0 and i + 1 in shop_ap_item_ids]

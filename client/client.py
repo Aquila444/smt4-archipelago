@@ -43,9 +43,8 @@ class SMT4Context(CommonContext):
 
         while not self.exit_event.is_set():
             try:
-                async with asyncio.timeout(1):
-                    checked_location = await self.game_watcher.get_location()
-                    print(f"Got location from game {checked_location}")
+                checked_location = await asyncio.wait_for(self.game_watcher.get_location(), 1)
+                print(f"Got location from game {checked_location}")
             except asyncio.TimeoutError:
                 checked_location = None
 
