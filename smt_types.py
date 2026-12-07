@@ -51,14 +51,17 @@ class SmtItem:
 @dataclass
 class SmtRegion:
     name: str
+    required_routes: list[str]
     entrances: list[SmtEntrance]
 
     @classmethod
     def from_dict(cls, data: dict) -> SmtRegion:
         name = data["name"]
+        required_routes_value: list[str] | None = data.get("required_routes")
+        required_routes = required_routes_value if required_routes_value is not None else []
         entrances = [SmtEntrance.from_dict(entry) for entry in data["entrances"]]
 
-        return SmtRegion(name, entrances)
+        return SmtRegion(name, required_routes, entrances)
 
 
 @dataclass

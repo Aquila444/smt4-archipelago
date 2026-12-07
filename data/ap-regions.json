@@ -114,10 +114,7 @@
     "entrances": [
       {
         "region": "Purgatorium - 1st Crown",
-        "requirements": [
-          "Route: Chaos",
-          "Route: Neutral"
-        ]
+        "requirements": []
       },
       {
         "region": "Naraku - Excavation Worker Quarters",
@@ -345,14 +342,29 @@
   },
   {
     "name": "Tokyo - Togoshi",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Tokyo - Tennozu",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Tokyo - Ariake",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
@@ -369,10 +381,20 @@
   },
   {
     "name": "Tokyo - Ooi Wharf",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Tokyo - Central Breakwater",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
@@ -1245,10 +1267,7 @@
       },
       {
         "region": "Lucifer's Palace - Hall of Eternity",
-        "requirements": [
-          "Route: Law",
-          "Route: Neutral"
-        ]
+        "requirements": []
       }
     ]
   },
@@ -1585,15 +1604,16 @@
     "entrances": [
       {
         "region": "Shibuya (IT) - 108 Building",
-        "requirements": [
-          "Route: Chaos",
-          "Route: Neutral"
-        ]
+        "requirements": []
       }
     ]
   },
   {
     "name": "Shibuya (IT) - 108 Building",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Shibuya (IT) - Underground District A",
@@ -1603,6 +1623,10 @@
   },
   {
     "name": "Shibuya (IT) - Underground District A",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Shibuya (IT) - Underground District B",
@@ -1624,18 +1648,34 @@
   },
   {
     "name": "Weapon Shop - Infernal Shibuya",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Drug Store - Infernal Shibuya",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Hunter Association - Infernal Shibuya",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Shibuya (IT) - Underground District B",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
@@ -1689,15 +1729,16 @@
     "entrances": [
       {
         "region": "Ikebukuro Station (IT) - East Entrance",
-        "requirements": [
-          "Route: Chaos",
-          "Route: Neutral"
-        ]
+        "requirements": []
       }
     ]
   },
   {
     "name": "Ikebukuro Station (IT) - East Entrance",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Ikebukuro (IT) - Underground District",
@@ -1707,6 +1748,10 @@
   },
   {
     "name": "Ikebukuro (IT) - Underground District",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Weapon Shop - Infernal Ikebukuro",
@@ -1724,14 +1769,26 @@
   },
   {
     "name": "Weapon Shop - Infernal Ikebukuro",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Drug Store - Infernal Ikebukuro",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Hunter Association - Infernal Ikebukuro",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
@@ -1789,6 +1846,11 @@
   },
   {
     "name": "Monochrome Forest - Open Space",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Monochrome Forest - Animal Trail A",
@@ -1802,6 +1864,11 @@
   },
   {
     "name": "Monochrome Forest - Animal Trail B",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Monochrome Forest - Animal Trail C",
@@ -1811,10 +1878,20 @@
   },
   {
     "name": "Monochrome Forest - Animal Trail C",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Monochrome Forest - Animal Trail A",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Monochrome Forest - Animal Trail D",
@@ -1824,10 +1901,20 @@
   },
   {
     "name": "Monochrome Forest - Animal Trail D",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Tokyo - Bay Area",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Tennozu Shelter - Underground",
@@ -1857,18 +1944,37 @@
   },
   {
     "name": "Tennozu Shelter - Underground",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Minami Sunamachi - Shopping District",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Toyosu Shelter - Underground",
+    "required_routes": [
+      "CHAOS",
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Purgatorium - 1st Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Purgatorium - 2nd Crown",
@@ -1878,6 +1984,10 @@
   },
   {
     "name": "Purgatorium - 2nd Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Purgatorium - 3rd Crown",
@@ -1891,10 +2001,18 @@
   },
   {
     "name": "Purgatorium - 3rd Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Purgatorium - 4th Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Purgatorium - 5th Crown",
@@ -1904,6 +2022,10 @@
   },
   {
     "name": "Purgatorium - 5th Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Purgatorium - 6th Crown",
@@ -1913,6 +2035,10 @@
   },
   {
     "name": "Purgatorium - 6th Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Purgatorium - 7th Crown",
@@ -1926,14 +2052,26 @@
   },
   {
     "name": "Purgatorium - 7th Crown",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Purgatorium - Gates of Paradiso",
+    "required_routes": [
+      "CHAOS",
+      "NEUTRAL"
+    ],
     "entrances": []
   },
   {
     "name": "Lucifer's Palace - Hall of Eternity",
+    "required_routes": [
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Lucifer's Palace - Hall of Eternal Light",
@@ -1943,6 +2081,10 @@
   },
   {
     "name": "Lucifer's Palace - Hall of Eternal Light",
+    "required_routes": [
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": [
       {
         "region": "Lucifer's Palace - Morning Star Hall",
@@ -1952,6 +2094,10 @@
   },
   {
     "name": "Lucifer's Palace - Morning Star Hall",
+    "required_routes": [
+      "LAW",
+      "NEUTRAL"
+    ],
     "entrances": []
   }
 ]

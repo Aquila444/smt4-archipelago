@@ -22,12 +22,15 @@ def create_regular_locations(world) -> None:
                           location.subtype != "relic" and location.name not in blacklisted_locations]
 
     for smt_location in filtered_locations:
-        region = world.get_region(smt_location.region)
+        try:
+            region = world.get_region(smt_location.region)
 
-        location = Location(world.player, smt_location.name, smt_location.archipelago_id, region)
-        location.game = GAME_NAME
+            location = Location(world.player, smt_location.name, smt_location.archipelago_id, region)
+            location.game = GAME_NAME
 
-        region.locations.append(location)
+            region.locations.append(location)
+        except KeyError:
+            continue
 
 
 def load_locations() -> list[SmtLocation]:
