@@ -12,6 +12,7 @@ from settings import get_settings
 from worlds.Files import APProcedurePatch
 from .config import GAME_NAME
 from .patch.patch import patch
+from .patch.patch_output import Route
 
 patch_data_file_name = "patch_info.json"
 patch_output_file_name = "patch_output.json"
@@ -21,6 +22,7 @@ patch_output_file_name = "patch_output.json"
 class SMT4PatchInfo:
     seed: str
     check_map: dict[str, SMT4Location]
+    route: Route
 
     def to_json(self) -> bytes:
         return orjson.dumps(self)
@@ -31,8 +33,9 @@ class SMT4PatchInfo:
 
         check_map = {key: SMT4Location.from_dict(value) for key, value in data["check_map"].items()}
         seed = data["seed"]
+        route = Route(data["route"])
 
-        return SMT4PatchInfo(seed, check_map)
+        return SMT4PatchInfo(seed, check_map, route)
 
 
 @dataclass

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from NetUtils import NetworkItem
 from settings import get_settings
-from . import treasure_watcher, inventory_watcher, shop_watcher
+from . import treasure_watcher, inventory_watcher, shop_watcher, alignment_watcher
 from .. import item_handler
 from ..item_tracker import ReceivedSmtItem, ItemTracker
 from ..location_tracker import LocationTracker
@@ -13,6 +13,7 @@ from ...emulator.memory import memory_handler
 from ...patch.patch_output import PatchOutput
 
 game_time_address = 0x82b10e0
+game_time_length = 4
 save_file_signature = bytes.fromhex("44 44 53 34 47 41 4D 45")
 save_file_address = 0x873ff28
 
@@ -32,12 +33,13 @@ class GameWatcher:
         self.patch_output = patch_output
 
     async def start(self) -> None:
-        asyncio.create_task(memory_handler(game_time_address, 4, self.game_load_check, interval=1))
+        asyncio.create_task(memory_handler(game_time_address, game_time_length, self.game_load_check, interval=1))
         asyncio.create_task(memory_handler(save_file_address, len(save_file_signature), self.check_in_game))
 
         asyncio.create_task(treasure_watcher.watch(self.location_tracker))
-        asyncio.create_task(inventory_watcher.watch())
         asyncio.create_task(shop_watcher.watch(self.location_tracker, self.patch_output.shop_randomization))
+        asyncio.create_task(inventory_watcher.watch())
+        asyncio.create_task(alignment_watcher.watch(self.patch_output.route))
 
     async def check_in_game(self, previous_bytes: bytes, current_bytes: bytes):
         if previous_bytes == save_file_signature and current_bytes != save_file_signature:

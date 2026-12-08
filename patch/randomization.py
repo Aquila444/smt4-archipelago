@@ -23,6 +23,7 @@ class RandomizationTable:
             location.location_name: RandomizationTable.map_location(ap_location_map, ap_item_map, location)
             for location in patch_info.check_map.values()
         }
+        self.route = patch_info.route
 
     @classmethod
     def map_location(cls,

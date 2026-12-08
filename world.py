@@ -6,6 +6,7 @@ from . import items, regions, locations, web_world, smt4_settings
 from . import options as smt4_options
 from .config import GAME_NAME
 from .smt4_patch import SMT4PatchInfo, SMT4Patch, SMT4Location, patch_data_file_name
+from .patch.patch_output import Route
 
 
 class SMT4World(World):
@@ -46,18 +47,25 @@ class SMT4World(World):
         return items.get_random_filler_item_name(self)
 
     def generate_output(self, output_directory: str) -> None:
-        player_names = self.multiworld.player_name
+        patch_info = self.create_patch_info()
 
-        locations_to_items = {
-            location.name: SMT4Location(location.name, location.item.name, location.item.game, player_names[location.item.player])
-            for location in self.get_locations()
-        }
-
-        seed = str(self.multiworld.seed)
-
-        patch_info = SMT4PatchInfo(seed, locations_to_items)
         patch = SMT4Patch(player=self.player, player_name=self.player_name)
         patch.write_file(patch_data_file_name, patch_info.to_json())
 
         out_file_name = self.multiworld.get_out_file_name_base(self.player)
         patch.write(os.path.join(output_directory, f"{out_file_name}{patch.patch_file_ending}"))
+
+    def create_patch_info(self) -> SMT4PatchInfo:
+        player_names = self.multiworld.player_name
+
+        locations_to_items = {
+            location.name: SMT4Location(location.name, location.item.name, location.item.game,
+                                        player_names[location.item.player])
+            for location in self.get_locations()
+        }
+
+        seed = str(self.multiworld.seed)
+
+        route = Route(self.options.route)
+
+        return SMT4PatchInfo(seed, locations_to_items, route)

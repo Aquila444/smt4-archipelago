@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from utils.utils import to_fullwidth
-from .patch_output import PatchOutput, ShopLocation, ShopRandomization
+from .patch_output import PatchOutput, PatchedLocation, ShopRandomization
 from .randomization import RandomizationTable, remote_ap_item_id, remote_ap_item_name
 from .rom import unpack_rom, build_rom
 from ..game.items.consumables import Consumable, ItemIcon, ConsumableTarget, ConsumableEffect
@@ -41,7 +41,7 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     print("Rebuilding rom.")
     await build_rom(rom_file_path, target_path)
 
-    return PatchOutput(shop_randomization)
+    return PatchOutput(shop_randomization, randomization_table.route)
 
 
 def patch_loot(romfs_path: Path, randomization_table: RandomizationTable):
@@ -107,9 +107,9 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
         shop_item = shop_table.get_shop_item(shop_index, item_index)
         shop_item.item_id = final_item_id
 
-        shop_randomization = ShopLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
-                                          randomized_location.ap_item_id, randomized_location.ap_game_name, player_name,
-                                          location_id, final_item_id, is_remote_item)
+        shop_randomization = PatchedLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
+                                             randomized_location.ap_item_id, randomized_location.ap_game_name, player_name,
+                                             location_id, final_item_id, is_remote_item)
         shop_randomizations.append(shop_randomization)
 
     shop_table.to_file(romfs_path)

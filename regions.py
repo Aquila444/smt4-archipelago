@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from enum import Enum
 from typing import TYPE_CHECKING
 
 from BaseClasses import Region
+from .patch.patch_output import Route
 from .smt_types import SmtRegion
 from .utils.utils import load_data_file_as_json
 
@@ -51,10 +51,3 @@ def load_regions():
 
 
 regions = load_regions()
-
-
-class Route(Enum):
-    NEUTRAL = 0
-    CHAOS = 1
-    LAW = 2
-    NIHILISM = 3
