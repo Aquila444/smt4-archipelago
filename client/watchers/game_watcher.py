@@ -10,17 +10,27 @@ from .. import item_handler
 from ..item_tracker import ReceivedSmtItem, ItemTracker
 from ..location_tracker import LocationTracker
 from ...emulator.memory import memory_handler
-from ...patch.patch_output import PatchOutput
+from ...patch.patch_output import PatchOutput, Route
 
 game_time_address = 0x82b10e0
 game_time_length = 4
+
 save_file_signature = bytes.fromhex("44 44 53 34 47 41 4D 45")
 save_file_address = 0x873ff28
+
+cutscene_length = 16
+target_cutscenes = {
+    Route.NEUTRAL.name: (0x82f0527, "cut_anim014"),
+    Route.CHAOS.name: (0x86c72a7, "chaos_end"),
+    Route.LAW.name: (0x86c72a7, "cut_anim012"),
+    Route.NIHILISM.name: (0x82f0427, "cut_anim011")
+}
 
 
 class GameWatcher:
 
     def __init__(self, patch_output: PatchOutput):
+        self.game_complete = False
         self.player_in_game = False
         self.save_loaded = False
         self.stable_iterations = 0
@@ -36,10 +46,21 @@ class GameWatcher:
         asyncio.create_task(memory_handler(game_time_address, game_time_length, self.game_load_check, interval=1))
         asyncio.create_task(memory_handler(save_file_address, len(save_file_signature), self.check_in_game))
 
+        target_cutscene_entry = target_cutscenes[self.patch_output.route.name]
+        cutscene_address = target_cutscene_entry[0]
+        target_cutscene = target_cutscene_entry[1]
+        check_completed = lambda x, y: self.check_game_completed(x, y, target_cutscene)
+        asyncio.create_task(memory_handler(cutscene_address, cutscene_length, check_completed))
+
         asyncio.create_task(treasure_watcher.watch(self.location_tracker))
         asyncio.create_task(shop_watcher.watch(self.location_tracker, self.patch_output.shop_randomization))
         asyncio.create_task(inventory_watcher.watch())
         asyncio.create_task(alignment_watcher.watch(self.patch_output.route))
+
+    async def check_game_completed(self, previous_bytes: bytes, current_bytes: bytes, target_cutscene: str) -> None:
+        current_cutscene = current_bytes.decode("utf8", errors="ignore")
+
+        self.game_complete = current_cutscene.startswith(target_cutscene)
 
     async def check_in_game(self, previous_bytes: bytes, current_bytes: bytes):
         if previous_bytes == save_file_signature and current_bytes != save_file_signature:

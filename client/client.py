@@ -5,6 +5,7 @@ from argparse import Namespace
 from typing import Any
 
 from CommonClient import ClientCommandProcessor, CommonContext, server_loop
+from NetUtils import ClientStatus
 from .watchers.game_watcher import GameWatcher
 from .. import smt4_patch
 from ..config import GAME_NAME
@@ -42,6 +43,11 @@ class SMT4Context(CommonContext):
         await self.game_watcher.start()
 
         while not self.exit_event.is_set():
+            if self.game_watcher.game_complete and not self.finished_game:
+                print("Sent finished message to server")
+                await self.send_msgs([{"cmd": "StatusUpdate", "status": ClientStatus.CLIENT_GOAL}])
+                self.finished_game = True
+
             try:
                 checked_location = await asyncio.wait_for(self.game_watcher.get_location(), 1)
                 print(f"Got location from game {checked_location}")
