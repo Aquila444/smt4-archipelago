@@ -5,8 +5,8 @@ from pathlib import Path
 
 from NetUtils import NetworkItem
 from settings import get_settings
-from . import treasure_watcher, inventory_watcher, shop_watcher, alignment_watcher
-from .. import item_handler
+from . import treasure_watcher, ap_item_watcher, shop_watcher, alignment_watcher
+from ..inventory_handler import InventoryHandler
 from ..item_tracker import ReceivedSmtItem, ItemTracker
 from ..location_tracker import LocationTracker
 from ...emulator.memory import memory_handler
@@ -37,6 +37,7 @@ class GameWatcher:
 
         self.location_tracker = LocationTracker()
         self.item_tracker = ItemTracker()
+        self.inventory_handler = InventoryHandler()
         self.patch_output = patch_output
 
     async def start(self) -> None:
@@ -49,8 +50,9 @@ class GameWatcher:
         asyncio.create_task(memory_handler(cutscene_address, cutscene_length, check_completed))
 
         asyncio.create_task(treasure_watcher.watch(self.location_tracker))
-        asyncio.create_task(shop_watcher.watch(self.location_tracker, self.patch_output.shop_randomization))
-        asyncio.create_task(inventory_watcher.watch())
+        asyncio.create_task(
+            shop_watcher.watch(self.location_tracker, self.inventory_handler, self.patch_output.shop_randomization))
+        asyncio.create_task(ap_item_watcher.watch(self.inventory_handler))
         asyncio.create_task(alignment_watcher.watch(self.patch_output.route))
 
     async def check_game_completed(self, previous_bytes: bytes, current_bytes: bytes, target_cutscene: str) -> None:
@@ -91,7 +93,7 @@ class GameWatcher:
             missing_items = self.item_tracker.get_items_after_time(save_timestamp)
             for item in missing_items:
                 print(f"Recovered missing item: {item.ap_item_id}")
-                await item_handler.receive_item(item.ap_item_id)
+                await self.inventory_handler.receive_item(item.ap_item_id)
 
             self.location_tracker.clear_locations()
 
@@ -149,4 +151,4 @@ class GameWatcher:
 
         if self.player_in_game and new_item:
             print(f"Gave item from server: {item.item}")
-            await item_handler.receive_item(item.item)
+            await self.inventory_handler.receive_item(item.item)

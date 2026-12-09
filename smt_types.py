@@ -38,7 +38,6 @@ class SmtItem:
     name: str
     archipelago_id: int
     game_id: int
-    inventory_index: int
     type: str
     classification: str
     count: int

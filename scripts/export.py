@@ -18,6 +18,7 @@ def main():
     export_items()
     export_inventory_ids()
     export_item_ids()
+    export_inventory_index_mapping()
     export_loot()
     export_quests()
     export_shops()
@@ -57,6 +58,16 @@ def export_item_ids():
     with open(output_path, "w", encoding="shift_jis") as item_file:
         for index, entry in enumerate(prettified_item_data):
             item_file.write(f"{index + 1}: {entry}\n")
+
+def export_inventory_index_mapping():
+    item_table = ItemTable.load_from_rom()
+
+    unpacked_item_tables = [item for category in item_table.item_categories for item in category.items]
+
+    output_path = DATA_DIR / "inventory-index-to-item-id.txt"
+    with open(output_path, "w") as item_file:
+        for index, entry in enumerate(unpacked_item_tables):
+            item_file.write(f"{index}: {entry.item_id}\n")
 
 
 def strip_item_data(item_data):

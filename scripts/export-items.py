@@ -33,14 +33,12 @@ def export_items() -> list[SmtItem]:
     filtered_categories = [category for category in item_table.item_categories if
                            category.item_type not in blacklisted_item_types]
 
-    inventory_index = 0
     smt_items = []
     for category in filtered_categories:
         item_type = category.item_type
 
         items = category.items
         for item in items:
-            inventory_index += 1
 
             if item.name in unused_items:
                 continue
@@ -50,8 +48,7 @@ def export_items() -> list[SmtItem]:
             classification = classification_map[item_type]
 
             item_name = sanitize_item_name(item.name)
-            smt_item = SmtItem(item_name, ap_id, item.item_id, inventory_index, item_type.name, classification.name,
-                               count=1)
+            smt_item = SmtItem(item_name, ap_id, item.item_id, item_type.name, classification.name, count=1)
             smt_items.append(smt_item)
 
     item_output_path = DATA_DIR / "ap-items.json"

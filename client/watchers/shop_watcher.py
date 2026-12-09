@@ -1,30 +1,32 @@
-from itertools import batched
+import asyncio
 
+from ..inventory_handler import InventoryHandler
 from ..location_tracker import LocationTracker
-from ...emulator.memory import memory_handler
 from ...patch.patch_output import ShopRandomization
 
-inventory_address = 0x829b564
+inventory_address = 0x829b474
 inventory_length = 3913
 
 
-async def watch(location_tracker: LocationTracker, shop_randomization: ShopRandomization):
-    handler = lambda x, y: shop_handler(x, y, location_tracker, shop_randomization)
-
-    await memory_handler(inventory_address, inventory_length, handler)
-
-
-async def shop_handler(previous_bytes: bytes, current_bytes: bytes,
-                       location_tracker: LocationTracker, shop_randomization: ShopRandomization):
-    previous_state = [int.from_bytes(byte_value, "little") for byte_value in batched(previous_bytes, 2)]
-    current_state = [int.from_bytes(byte_value, "little") for byte_value in batched(current_bytes, 2)]
-
+async def watch(location_tracker: LocationTracker,
+                inventory_handler: InventoryHandler,
+                shop_randomization: ShopRandomization):
     shop_ap_item_ids = {randomization.game_item_id for randomization in shop_randomization.shop_locations
                         if randomization.is_remote_item}
 
-    updated_items = [(i + 1, v1, v2) for i, (v1, v2) in enumerate(zip(previous_state, current_state)) if
-                     v1 == 0 and v2 > 0 and i + 1 in shop_ap_item_ids]
+    previous_inventory_state = {}
+    while True:
+        current_inventory_state = await inventory_handler.get_inventory_counts()
 
-    for item_id, old_value, new_value in updated_items:
-        shop_location = shop_randomization.get_location_from_game_item_id(item_id)
-        location_tracker.check_location(shop_location.ap_location_id)
+        for item_id, current_count in current_inventory_state.items():
+            if item_id not in shop_ap_item_ids:
+                continue
+
+            previous_count = previous_inventory_state.get(item_id, 0)
+
+            if previous_count == 0 and current_count > 0:
+                shop_location = shop_randomization.get_location_from_game_item_id(item_id)
+                location_tracker.check_location(shop_location.ap_location_id)
+
+        previous_inventory_state = current_inventory_state
+        await asyncio.sleep(1)
