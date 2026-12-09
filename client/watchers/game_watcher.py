@@ -15,9 +15,6 @@ from ...patch.patch_output import PatchOutput, Route
 game_time_address = 0x82b10e0
 game_time_length = 4
 
-save_file_signature = bytes.fromhex("44 44 53 34 47 41 4D 45")
-save_file_address = 0x873ff28
-
 cutscene_length = 16
 target_cutscenes = {
     Route.NEUTRAL.name: (0x82f0527, "cut_anim014"),
@@ -32,7 +29,7 @@ class GameWatcher:
     def __init__(self, patch_output: PatchOutput):
         self.game_complete = False
         self.player_in_game = False
-        self.save_loaded = False
+        self.likely_save_load = False
         self.stable_iterations = 0
         self.loaded_save_time = 0
         self.tentative_load_time = 0
@@ -44,7 +41,6 @@ class GameWatcher:
 
     async def start(self) -> None:
         asyncio.create_task(memory_handler(game_time_address, game_time_length, self.game_load_check, interval=1))
-        asyncio.create_task(memory_handler(save_file_address, len(save_file_signature), self.check_in_game))
 
         target_cutscene_entry = target_cutscenes[self.patch_output.route.name]
         cutscene_address = target_cutscene_entry[0]
@@ -62,11 +58,6 @@ class GameWatcher:
 
         self.game_complete = current_cutscene.startswith(target_cutscene)
 
-    async def check_in_game(self, previous_bytes: bytes, current_bytes: bytes):
-        if previous_bytes == save_file_signature and current_bytes != save_file_signature:
-            print("Player entered the game.")
-            self.player_in_game = True
-
     async def game_load_check(self, previous_bytes: bytes, current_bytes: bytes):
         previous_time = int.from_bytes(previous_bytes, "little")
         current_time = int.from_bytes(current_bytes, "little")
@@ -74,15 +65,19 @@ class GameWatcher:
 
         likely_loaded = time_difference > 5
         if likely_loaded:
-            self.save_loaded = True
+            self.likely_save_load = True
             self.stable_iterations = 0
             self.tentative_load_time = current_time
+
+            self.location_tracker.clear_locations()
+
             return
         else:
             self.stable_iterations += 1
 
-        if self.save_loaded and self.stable_iterations == 3:
-            self.save_loaded = False
+        if self.likely_save_load and self.stable_iterations == 3:
+            self.player_in_game = True
+            self.likely_save_load = False
             self.loaded_save_time = self.tentative_load_time
             print(f"Save load detected, recording loaded time as {self.loaded_save_time}")
 
@@ -97,6 +92,11 @@ class GameWatcher:
             for item in missing_items:
                 print(f"Recovered missing item: {item.ap_item_id}")
                 await item_handler.receive_item(item.ap_item_id)
+
+            self.location_tracker.clear_locations()
+
+        if self.player_in_game and self.stable_iterations >= 3:
+            await self.location_tracker.publish_locations()
 
     def set_active_save(self):
         save_file_1 = self.get_save_file(1)

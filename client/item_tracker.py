@@ -29,7 +29,7 @@ class ReceivedSmtItem:
 class ItemTracker:
 
     def __init__(self):
-        self.items = ItemTracker.get_items_from_file()
+        self.items = self.get_items_from_file()
         self.seen_indices = {item.index for item in self.items}
 
     def register_item(self, item: ReceivedSmtItem) -> bool:
@@ -50,7 +50,7 @@ class ItemTracker:
         item_string = item.to_csv()
         file_path = cls.get_data_file_path()
 
-        with open(file_path, "aw+") as file:
+        with open(file_path, "a+") as file:
             file.write(item_string + "\n")
             file.flush()
 
