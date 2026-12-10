@@ -3,12 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from .. import items
-from .. import locations
+from ..ap import items, locations
 
 if TYPE_CHECKING:
-    from ..smt4_patch import SMT4PatchInfo, SMT4Location
-    from ..smt_types import SmtLocation, SmtItem
+    from ..ap.smt4_patch import SMT4PatchInfo, SMT4Location
+    from ..ap.smt_types import SmtLocation, SmtItem
 
 remote_ap_item_id = 15
 remote_ap_item_name = "AP Item"

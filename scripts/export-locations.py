@@ -2,9 +2,9 @@ import re
 
 import orjson
 
-from ..config import DATA_DIR
+from ..config.config import DATA_DIR
 from ..game.shops.shop_table import shop_table
-from ..locations import SmtLocation
+from ..ap.locations import SmtLocation
 from ..utils.ids import IdGenerator
 
 pattern = re.compile(r"(\d+): ([^;]+); ([^;]+);(.*)")

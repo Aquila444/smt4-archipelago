@@ -5,10 +5,10 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Item, ItemClassification
 from .smt_types import SmtItem, SmtItemSource, SmtItemReward
-from .utils.utils import load_data_file_as_json
+from ..utils.utils import load_data_file_as_json
 
 if TYPE_CHECKING:
-    from .world import SMT4World
+    from ..world import SMT4World
 
 
 def load_items() -> list[SmtItem]:

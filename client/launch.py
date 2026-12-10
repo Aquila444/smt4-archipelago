@@ -19,6 +19,8 @@ def launch_smt4_client(*args: Sequence[str]) -> None:
     patch_file_path = launch_args.patch_file
     if patch_file_path != "":
         metadata, output_file = Patch.create_rom_file(patch_file_path)
+    else:
+        raise RuntimeError("No patch file provided")
 
     azahar_process = None
     try:

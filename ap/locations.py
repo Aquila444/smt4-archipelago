@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from BaseClasses import Location
-from .config import GAME_NAME
+from ..config.config import GAME_NAME
 from .smt_types import SmtLocation
-from .utils.utils import load_data_file_as_json
+from ..utils.utils import load_data_file_as_json
 
 blacklisted_locations = {
     "Usetan / Harajuku Police Station / Kabuto Shrine: Dead hunter",

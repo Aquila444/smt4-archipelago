@@ -7,7 +7,7 @@ from pathlib import Path
 
 import orjson
 
-from ...config import DATA_DIR, INPUT_ROMFS_DIR
+from ...config.config import DATA_DIR, INPUT_ROMFS_DIR
 from ...tbb.tbb import Table
 from ...utils.utils import pad_bytes, load_data_file, load_data_file_as_json
 

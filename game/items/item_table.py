@@ -12,7 +12,7 @@ from .item import Item
 from .key_items import KeyItem
 from .relics import Relic
 from .stars import StarItem
-from ...config import DATA_DIR, INPUT_ROMFS_DIR
+from ...config.config import DATA_DIR, INPUT_ROMFS_DIR
 from ...mbm.mbm import MBM
 from ...tbb.tbb import Table, TBL
 

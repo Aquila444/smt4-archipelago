@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 import orjson
 
-from ...config import DATA_DIR, INPUT_ROMFS_DIR
+from ...config.config import DATA_DIR, INPUT_ROMFS_DIR
 from ...tbb.tbb import Table
 from ...utils.utils import extract_name_from_bytes, load_data_file_as_json
 

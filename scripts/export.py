@@ -1,6 +1,6 @@
 import re
 
-from ..config import DATA_DIR, INPUT_ROMFS_DIR, OUTPUT_ROMFS_DIR
+from ..config.config import DATA_DIR, INPUT_ROMFS_DIR, OUTPUT_ROMFS_DIR
 from ..game.demons.demons import DemonTable
 from ..game.items.item_table import ItemTable
 from ..game.quests.quests import QuestTable

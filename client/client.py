@@ -7,8 +7,8 @@ from typing import Any
 from CommonClient import ClientCommandProcessor, CommonContext, server_loop
 from NetUtils import ClientStatus
 from .watchers.game_watcher import GameWatcher
-from .. import smt4_patch
-from ..config import GAME_NAME
+from ..ap import smt4_patch
+from ..config.config import GAME_NAME
 from ..patch.patch_output import PatchOutput
 
 

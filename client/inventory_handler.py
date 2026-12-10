@@ -1,10 +1,10 @@
 import struct
 from itertools import batched
 
-from emulator.azahar import azahar
-from ..config import DATA_DIR
+from ..emulator.azahar import azahar
+from ..config.config import DATA_DIR
 from ..emulator.memory import read_memory
-from ..items import items
+from ..ap.items import items
 
 base_inventory_address = 0x829b474
 inventory_length = 3900

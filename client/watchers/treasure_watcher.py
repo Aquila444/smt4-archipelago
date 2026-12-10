@@ -1,7 +1,7 @@
 from ..location_tracker import LocationTracker
 from ...emulator.memory import memory_handler
-from ...locations import locations
-from ...smt_types import SmtLocation
+from ...ap.locations import locations
+from ...ap.smt_types import SmtLocation
 
 game_state_address = 0x8291b4c
 

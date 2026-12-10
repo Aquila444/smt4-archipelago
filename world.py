@@ -2,10 +2,9 @@ import os
 
 from BaseClasses import Item
 from worlds.AutoWorld import World
-from . import items, regions, locations, web_world, smt4_settings
-from . import options as smt4_options
-from .config import GAME_NAME
-from .smt4_patch import SMT4PatchInfo, SMT4Patch, SMT4Location, patch_data_file_name
+from .ap import smt4_settings, web_world, items, locations, regions, options as smt4_options
+from .config.config import GAME_NAME
+from .ap.smt4_patch import SMT4PatchInfo, SMT4Patch, SMT4Location, patch_data_file_name
 from .patch.patch_output import Route
 
 

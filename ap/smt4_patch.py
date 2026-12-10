@@ -7,12 +7,11 @@ from pathlib import Path
 
 import orjson
 
-from patch.patch_output import PatchOutput
 from settings import get_settings
 from worlds.Files import APProcedurePatch
-from .config import GAME_NAME
-from .patch.patch import patch
-from .patch.patch_output import Route
+from ..config.config import GAME_NAME
+from ..patch.patch import patch
+from ..patch.patch_output import Route, PatchOutput
 
 patch_data_file_name = "patch_info.json"
 patch_output_file_name = "patch_output.json"

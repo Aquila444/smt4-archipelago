@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SOURCE_DIR = Path(__file__).resolve().parent
+SOURCE_DIR = Path(__file__).resolve().parent.parent
 BASE_DIR = SOURCE_DIR.parent.parent.parent
 DATA_DIR = SOURCE_DIR / "data"
 INPUT_ROM_DIR = BASE_DIR / "clean_rom"

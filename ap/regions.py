@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from BaseClasses import Region
-from .patch.patch_output import Route
 from .smt_types import SmtRegion
-from .utils.utils import load_data_file_as_json
+from ..patch.patch_output import Route
+from ..utils.utils import load_data_file_as_json
 
 if TYPE_CHECKING:
-    from .world import SMT4World
+    from ..world import SMT4World
 
 
 def create_and_connect_regions(world: SMT4World) -> None:

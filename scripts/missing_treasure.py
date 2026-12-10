@@ -1,7 +1,7 @@
 import json
 from dataclasses import asdict
 
-from ..config import DATA_DIR
+from ..config.config import DATA_DIR
 from ..game.treasure.treasure import loot_table
 
 

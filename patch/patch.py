@@ -4,7 +4,6 @@ import asyncio
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from utils.utils import to_fullwidth
 from .patch_output import PatchOutput, PatchedLocation, ShopRandomization
 from .randomization import RandomizationTable, remote_ap_item_id, remote_ap_item_name
 from .rom import unpack_rom, build_rom
@@ -13,9 +12,10 @@ from ..game.items.gear import GearType, Weapon, TargetType, StatusEffect, Elemen
 from ..game.items.item_table import item_table, ItemType
 from ..game.shops.shop_table import shop_table
 from ..game.treasure.treasure import loot_table, LootLocation, LootDrop
+from ..utils.utils import to_fullwidth
 
 if TYPE_CHECKING:
-    from ..smt4_patch import SMT4PatchInfo
+    from ..ap.smt4_patch import SMT4PatchInfo
 
 
 def patch(rom_file_path: Path, patch_info: SMT4PatchInfo, target_path: Path) -> PatchOutput:
@@ -108,7 +108,8 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
         shop_item.item_id = final_item_id
 
         shop_randomization = PatchedLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
-                                             randomized_location.ap_item_id, randomized_location.ap_game_name, player_name,
+                                             randomized_location.ap_item_id, randomized_location.ap_game_name,
+                                             player_name,
                                              location_id, final_item_id, is_remote_item)
         shop_randomizations.append(shop_randomization)
 

@@ -6,7 +6,7 @@ from pathlib import Path
 import orjson
 
 from .shops import Shop, ShopAction, ShopEntry, ShopItem
-from ...config import DATA_DIR, INPUT_ROMFS_DIR
+from ...config.config import DATA_DIR, INPUT_ROMFS_DIR
 from ...tbb.tbb import Table
 from ...utils.utils import load_data_file_as_json
 

@@ -1,5 +1,5 @@
 from worlds.LauncherComponents import Component, Type, components, launch, SuffixIdentifier
-from .config import GAME_NAME
+from .config.config import GAME_NAME
 
 client_name = "Shin Megami Tensei 4 Client"
 

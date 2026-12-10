@@ -2,12 +2,12 @@ import json
 from dataclasses import asdict
 
 from BaseClasses import ItemClassification
-from ..config import DATA_DIR
+from ..config.config import DATA_DIR
 from ..game.items.item_table import item_table, ItemType
 from ..game.shops.shop_table import shop_table
 from ..game.treasure.treasure import loot_table, LootDrop
-from ..locations import locations
-from ..smt_types import SmtItem, SmtItemReward, SmtItemSource
+from ..ap.locations import locations
+from ..ap.smt_types import SmtItem, SmtItemReward, SmtItemSource
 from ..utils.ids import IdGenerator
 
 classification_map = {

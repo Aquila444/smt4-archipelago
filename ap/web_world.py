@@ -1,5 +1,5 @@
 from worlds.AutoWorld import WebWorld
-from .config import GAME_NAME
+from ..config.config import GAME_NAME
 from .options import option_groups
 
 

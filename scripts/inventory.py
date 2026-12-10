@@ -2,7 +2,7 @@ import asyncio
 import struct
 
 from ..emulator.memory import memory_handler
-from ..config import DATA_DIR
+from ..config.config import DATA_DIR
 
 item_count_size = 2
 
