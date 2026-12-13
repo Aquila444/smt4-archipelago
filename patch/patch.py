@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import struct
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -35,6 +36,7 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     patch_items(romfs_path)
     patch_loot(romfs_path, randomization_table)
     shop_randomization = patch_shops(romfs_path, randomization_table)
+    #patch_scripts(romfs_path)
 
     print("Finished applying patches.")
 
@@ -42,6 +44,27 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     await build_rom(rom_file_path, target_path)
 
     return PatchOutput(shop_randomization, randomization_table.route)
+
+
+def patch_scripts(romfs_path: Path):
+    script_name = "e077.bf"
+    script_path = romfs_path / "event" / "e077" / script_name
+
+    print(f"Modifying script at {script_path}")
+
+    file_offset = 0x00000396
+    new_value = 844
+    new_value_bytes = struct.pack("<H", new_value)
+
+    with open(script_path, "r+b") as f:
+        f.seek(file_offset)
+        current_value = int.from_bytes(f.read(2), "little")
+        print(f"Setting value from {current_value} to {new_value}")
+
+        f.seek(file_offset)
+        f.write(new_value_bytes)
+
+    print()
 
 
 def patch_loot(romfs_path: Path, randomization_table: RandomizationTable):

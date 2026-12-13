@@ -16,17 +16,20 @@ async def watch(location_tracker: LocationTracker,
 
     previous_inventory_state = {}
     while True:
-        current_inventory_state = await inventory_handler.get_inventory_counts()
+        try:
+            current_inventory_state = await inventory_handler.get_inventory_counts()
 
-        for item_id, current_count in current_inventory_state.items():
-            if item_id not in shop_ap_item_ids:
-                continue
+            for item_id, current_count in current_inventory_state.items():
+                if item_id not in shop_ap_item_ids:
+                    continue
 
-            previous_count = previous_inventory_state.get(item_id, 0)
+                previous_count = previous_inventory_state.get(item_id, 0)
 
-            if previous_count == 0 and current_count > 0:
-                shop_location = shop_randomization.get_location_from_game_item_id(item_id)
-                location_tracker.check_location(shop_location.ap_location_id)
+                if previous_count == 0 and current_count > 0:
+                    shop_location = shop_randomization.get_location_from_game_item_id(item_id)
+                    location_tracker.check_location(shop_location.ap_location_id)
 
-        previous_inventory_state = current_inventory_state
-        await asyncio.sleep(1)
+            previous_inventory_state = current_inventory_state
+            await asyncio.sleep(1)
+        except Exception as e:
+            print("Encountered an error while checking inventory state", e)

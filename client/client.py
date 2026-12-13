@@ -51,18 +51,20 @@ class SMT4Context(CommonContext):
             try:
                 checked_location = await asyncio.wait_for(self.game_watcher.get_location(), 1)
                 print(f"Got location from game {checked_location}")
-            except asyncio.TimeoutError:
-                checked_location = None
 
-            if checked_location:
                 await self.check_locations({checked_location})
                 print(f"Sent location to server: {checked_location}")
+            except asyncio.TimeoutError:
+                pass
 
             new_items = self.items_received[self.highest_processed_item_index:]
             for item in new_items:
-                print(f"Got item {item.item} from server with index {self.highest_processed_item_index}")
-                await self.game_watcher.give_item(self.highest_processed_item_index, item)
-                self.highest_processed_item_index += 1
+                try:
+                    print(f"Got item {item.item} from server with index {self.highest_processed_item_index}")
+                    await self.game_watcher.give_item(self.highest_processed_item_index, item)
+                    self.highest_processed_item_index += 1
+                except Exception as e:
+                    print("Encountered an error while trying to get item from server", e)
 
     def on_package(self, cmd: str, args: dict[str, Any]) -> None:
         pass

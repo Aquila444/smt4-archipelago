@@ -299,6 +299,7 @@
 464: Shinjuku Station - West Entrance; Chest on top of roof near entrance; 20-2
 465: Shibuya - Miyashita Park; Chest near lamp post; 24-3
 466: Kasumigaseki - Sakurada-dori; Chest at the end of the street; 24-6
+467: Kasumigaseki - Sakurada-dori; Dead hunter on top elevator; 25-3
 468: Ikebukuro Station - East Entrance; Dead hunter along western wall; 27-3
 469: Ueno - Ameyoko Way; Dead hunter on roof; 29-6
 470: Ueno - Central Underground District; Chest behind shutters; 30-3

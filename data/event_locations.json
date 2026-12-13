@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Defeat Peallaidh",
+    "event": "e077",
+    "item_address": "0x00000396",
+    "item_id": 843
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room",
+    "event": "e081",
+    "item_address": "0x0000065A",
+    "item_id": 844
+  },
+  {
+    "name": "Start Rescue the VIPs quest",
+    "event": "e121",
+    "item_address": "0x000002E2",
+    "item_id": 860
+  },
+  {
+    "name": "Obtain Gold Card",
+    "event": "e508",
+    "item_address": "0x0000118E",
+    "item_id": 833
+  },
+  {
+    "name": "Obtain Silver Coin",
+    "event": "e508",
+    "item_address": "0x0000185A",
+    "item_id": 836
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: North-east room",
+    "event": "e506",
+    "item_address": "0x0000117E",
+    "item_id": 5
+  },
+  {
+    "name": "Kasumigaseki - Disaster Storage A: South-west room",
+    "event": "e506",
+    "item_address": "0x00000D46",
+    "item_id": 46
+  },
+  {
+    "name": "Kasumigaseki - Disaster Storage A: North-west room",
+    "event": "e506",
+    "item_address": "0x00000C8E",
+    "item_id": 13
+  },
+  {
+    "name": "Kasumigaseki - Disaster Storage A: North room",
+    "event": "e506",
+    "item_address": "0x00000DFE",
+    "item_id": 35
+  }
+]

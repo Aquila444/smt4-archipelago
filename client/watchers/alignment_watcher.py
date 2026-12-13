@@ -13,6 +13,7 @@ alignment_map = {
     Route.NIHILISM.name: 0
 }
 
+
 async def watch(route: Route) -> None:
     target_value = alignment_map[route.name]
     alignment_bytes = target_value.to_bytes(alignment_length, signed=True)
@@ -20,6 +21,9 @@ async def watch(route: Route) -> None:
     print(f"Active route: {route.name}.\nSetting alignment to {target_value}.")
 
     while True:
-        await azahar.write(alignment_address, alignment_bytes)
+        try:
+            await azahar.write(alignment_address, alignment_bytes)
 
-        await asyncio.sleep(1)
+            await asyncio.sleep(1)
+        except Exception as e:
+            print("Encountered an error in alignment watcher", e)

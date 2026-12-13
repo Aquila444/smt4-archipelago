@@ -17,25 +17,28 @@ async def watch(location_tracker: LocationTracker):
 
 
 async def treasure_handler(previous_bytes: bytes, current_bytes: bytes, location_tracker: LocationTracker):
-    previous_state = [byte_value for byte_value in previous_bytes]
-    current_state = [byte_value for byte_value in current_bytes]
+    try:
+        previous_state = [byte_value for byte_value in previous_bytes]
+        current_state = [byte_value for byte_value in current_bytes]
 
-    diff_indexes = [(i, v1, v2) for i, (v1, v2) in enumerate(zip(previous_state, current_state)) if
-                    v1 != v2]
+        diff_indexes = [(i, v1, v2) for i, (v1, v2) in enumerate(zip(previous_state, current_state)) if
+                        v1 != v2]
 
-    for index, previous_value, current_value in diff_indexes:
-        diff_value = (~previous_value) & current_value
-        differing_indices = [i for i in range(8) if (diff_value >> i) & 1]
+        for index, previous_value, current_value in diff_indexes:
+            diff_value = (~previous_value) & current_value
+            differing_indices = [i for i in range(8) if (diff_value >> i) & 1]
 
-        for sub_index in differing_indices:
-            flag = f"{index}-{sub_index}"
+            for sub_index in differing_indices:
+                flag = f"{index}-{sub_index}"
 
-            # print(f"Chest with flag {flag} opened")
+                print(f"Chest with flag {flag} opened")
 
-            location = get_location_from_flag(locations, flag)
+                location = get_location_from_flag(locations, flag)
 
-            if location:
-                location_tracker.check_location(location)
+                if location:
+                    location_tracker.check_location(location)
+    except Exception as e:
+        print("Encountered an error while checking treasure", e)
 
 
 def get_location_from_flag(location_list: list[SmtLocation], flag: str) -> int | None:

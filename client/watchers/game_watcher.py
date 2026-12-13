@@ -5,7 +5,7 @@ from pathlib import Path
 
 from NetUtils import NetworkItem
 from settings import get_settings
-from . import treasure_watcher, ap_item_watcher, shop_watcher, alignment_watcher
+from . import treasure_watcher, ap_item_watcher, shop_watcher, alignment_watcher, quest_watcher
 from ..inventory_handler import InventoryHandler
 from ..item_tracker import ReceivedSmtItem, ItemTracker
 from ..location_tracker import LocationTracker
@@ -54,11 +54,15 @@ class GameWatcher:
             shop_watcher.watch(self.location_tracker, self.inventory_handler, self.patch_output.shop_randomization))
         asyncio.create_task(ap_item_watcher.watch(self.inventory_handler))
         asyncio.create_task(alignment_watcher.watch(self.patch_output.route))
+        asyncio.create_task(quest_watcher.watch())
 
     async def check_game_completed(self, previous_bytes: bytes, current_bytes: bytes, target_cutscene: str) -> None:
-        current_cutscene = current_bytes.decode("utf8", errors="ignore")
+        try:
+            current_cutscene = current_bytes.decode("utf8", errors="ignore")
 
-        self.game_complete = current_cutscene.startswith(target_cutscene)
+            self.game_complete = current_cutscene.startswith(target_cutscene)
+        except Exception as e:
+            print("Encountered an error while checking game completed", e)
 
     async def game_load_check(self, previous_bytes: bytes, current_bytes: bytes):
         previous_time = int.from_bytes(previous_bytes, "little")
@@ -104,14 +108,26 @@ class GameWatcher:
         save_file_1 = self.get_save_file(1)
         save_file_2 = self.get_save_file(2)
 
-        with open(save_file_1, "rb") as save_1, open(save_file_2, "rb") as save_2:
-            game_time_1 = self.get_game_time_from_save(save_1)
-            game_time_2 = self.get_game_time_from_save(save_2)
+        try:
+            with open(save_file_1, "rb") as save_1:
+                game_time_1 = self.get_game_time_from_save(save_1)
+        except FileNotFoundError:
+            game_time_1 = 0
+
+        try:
+            with open(save_file_2, "rb") as save_2:
+                game_time_2 = self.get_game_time_from_save(save_2)
+        except FileNotFoundError:
+            game_time_2 = 0
 
         time_difference_1 = abs(self.loaded_save_time - game_time_1)
         time_difference_2 = abs(self.loaded_save_time - game_time_2)
 
-        if time_difference_1 < time_difference_2:
+        if game_time_1 == 0:
+            self.active_save = 2
+        elif game_time_2 == 0:
+            self.active_save = 1
+        elif time_difference_1 <= time_difference_2:
             self.active_save = 1
         else:
             self.active_save = 2
