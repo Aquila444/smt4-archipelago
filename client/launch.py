@@ -25,6 +25,7 @@ def launch_smt4_client(*args: Sequence[str]) -> None:
     azahar_process = None
     try:
         azahar_path = get_settings().smt4.azahar_path
+        print("Starting azahar...")
         azahar_process = subprocess.Popen([azahar_path, output_file])
 
         colorama.just_fix_windows_console()

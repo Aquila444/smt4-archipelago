@@ -36,7 +36,9 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     patch_items(romfs_path)
     patch_loot(romfs_path, randomization_table)
     shop_randomization = patch_shops(romfs_path, randomization_table)
-    #patch_scripts(romfs_path)
+
+    #patch_script(romfs_path, "e063", 0x000004F6, 1)
+    #patch_script(romfs_path, "e063", 0x00000542, 2)
 
     print("Finished applying patches.")
 
@@ -46,22 +48,20 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     return PatchOutput(shop_randomization, randomization_table.route)
 
 
-def patch_scripts(romfs_path: Path):
-    script_name = "e077.bf"
-    script_path = romfs_path / "event" / "e077" / script_name
+def patch_script(romfs_path: Path, event: str, address: int, item_id: int):
+    script_name = f"{event}.bf"
+    script_path = romfs_path / "event" / event / script_name
 
     print(f"Modifying script at {script_path}")
 
-    file_offset = 0x00000396
-    new_value = 844
-    new_value_bytes = struct.pack("<H", new_value)
+    new_value_bytes = struct.pack("<H", item_id)
 
     with open(script_path, "r+b") as f:
-        f.seek(file_offset)
+        f.seek(address)
         current_value = int.from_bytes(f.read(2), "little")
-        print(f"Setting value from {current_value} to {new_value}")
+        print(f"Setting item id from {current_value} to {item_id}")
 
-        f.seek(file_offset)
+        f.seek(address)
         f.write(new_value_bytes)
 
     print()

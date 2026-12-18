@@ -1,56 +1,243 @@
 [
   {
-    "name": "Defeat Peallaidh",
+    "name": "Naraku - Excavation Worker Quarters: Bruce Gun",
+    "event": "e063",
+    "item_address": "0x000004F6",
+    "item_id": 186,
+    "flag_address": "0x0000BA2E",
+    "flag_bit": 7
+  },
+  {
+    "name": "Naraku - Excavation Worker Quarters: FMJ Rounds",
+    "event": "e063",
+    "item_address": "0x00000502",
+    "item_id": 781,
+    "flag_address": "0x0000BA2E",
+    "flag_bit": 7
+  },
+  {
+    "name": "Ueno - Shinobazu Pond: Defeat Peallaidh",
     "event": "e077",
     "item_address": "0x00000396",
-    "item_id": 843
+    "item_id": 843,
+    "flag_address": "0x0000BA31",
+    "flag_bit": 1,
+    "reverse_flag": true
   },
   {
-    "name": "Kasumigaseki - Counter-Demon Force: South-west room",
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room, Lock Steyr",
+    "event": "e081",
+    "item_address": "0x00000576",
+    "item_id": 266,
+    "flag_address": "0x0000BA32",
+    "flag_bit": 1
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room, Black Demonica Head",
+    "event": "e081",
+    "item_address": "0x00000582",
+    "item_id": 392,
+    "flag_address": "0x0000BA32",
+    "flag_bit": 1
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room, Black Demonica Chest",
+    "event": "e081",
+    "item_address": "0x0000058E",
+    "item_id": 512,
+    "flag_address": "0x0000BA32",
+    "flag_bit": 1
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room, Black Demonica Legs",
+    "event": "e081",
+    "item_address": "0x0000059A",
+    "item_id": 632,
+    "flag_address": "0x0000BA32",
+    "flag_bit": 1
+  },
+  {
+    "name": "Kasumigaseki - Counter-Demon Force: South-west room, ID Card",
     "event": "e081",
     "item_address": "0x0000065A",
-    "item_id": 844
-  },
-  {
-    "name": "Start Rescue the VIPs quest",
-    "event": "e121",
-    "item_address": "0x000002E2",
-    "item_id": 860
-  },
-  {
-    "name": "Obtain Gold Card",
-    "event": "e508",
-    "item_address": "0x0000118E",
-    "item_id": 833
-  },
-  {
-    "name": "Obtain Silver Coin",
-    "event": "e508",
-    "item_address": "0x0000185A",
-    "item_id": 836
+    "item_id": 844,
+    "flag_address": "0x0000BA32",
+    "flag_bit": 1
   },
   {
     "name": "Kasumigaseki - Counter-Demon Force: North-east room",
     "event": "e506",
     "item_address": "0x0000117E",
-    "item_id": 5
+    "item_id": 5,
+    "flag_address": "0x0000BA89",
+    "flag_bit": 4
+  },
+  {
+    "name": "Mikado: Start Rescue the VIPs quest",
+    "event": "e121",
+    "item_address": "0x000002E2",
+    "item_id": 860,
+    "flag_address": "0x0000BC7C",
+    "flag_bit": 1
+  },
+  {
+    "name": "Ginza - Southeast Passage: Gold Card",
+    "event": "e508",
+    "item_address": "0x0000118E",
+    "item_id": 833,
+    "flag_address": "0x0000BA84",
+    "flag_bit": 5
+  },
+  {
+    "name": "Ginza - Southeast Passage: Silver Coin",
+    "event": "e508",
+    "item_address": "0x0000185A",
+    "item_id": 836,
+    "flag_address": "0x0000BA88",
+    "flag_bit": 4
   },
   {
     "name": "Kasumigaseki - Disaster Storage A: South-west room",
     "event": "e506",
     "item_address": "0x00000D46",
-    "item_id": 46
+    "item_id": 46,
+    "flag_address": "0x0000BA8A",
+    "flag_bit": 2
   },
   {
     "name": "Kasumigaseki - Disaster Storage A: North-west room",
     "event": "e506",
     "item_address": "0x00000C8E",
-    "item_id": 13
+    "item_id": 13,
+    "flag_address": "0x0000BB74",
+    "flag_bit": 3
   },
   {
     "name": "Kasumigaseki - Disaster Storage A: North room",
     "event": "e506",
     "item_address": "0x00000DFE",
-    "item_id": 35
+    "item_id": 35,
+    "flag_address": "0x0000BA8A",
+    "flag_bit": 3
+  },
+  {
+    "name": "Ginza - Underground District: Get matchbox from Hikaru",
+    "event": "e143",
+    "item_address": "0x00000C8E",
+    "item_id": 846,
+    "flag_address": "0x0000BA3C",
+    "flag_bit": 2
+  },
+  {
+    "name": "Midtown - 33F: West room",
+    "event": "e513",
+    "item_address": "0x00000506",
+    "item_id": 31,
+    "flag_address": "0x0000BAA0",
+    "flag_bit": 1
+  },
+  {
+    "name": "Midtown - 33F: North room",
+    "event": "e513",
+    "item_address": "0x0000042E",
+    "item_id": 33,
+    "flag_address": "0x0000BB79",
+    "flag_bit": 5
+  },
+  {
+    "name": "Midtown - 43F: West room",
+    "event": "e513",
+    "item_address": "0x000006B6",
+    "item_id": 34,
+    "flag_address": "0x0000BB7A",
+    "flag_bit": 0
+  },
+  {
+    "name": "Midtown - 43F: Central room",
+    "event": "e513",
+    "item_address": "0x000005DE",
+    "item_id": 32,
+    "flag_address": "0x0000BAA0",
+    "flag_bit": 2
+  },
+  {
+    "name": "Midtown - 55F: Central room",
+    "event": "e513",
+    "item_address": "0x0000078E",
+    "item_id": 35,
+    "flag_address": "0x0000BB7A",
+    "flag_bit": 2
+  },
+  {
+    "name": "Reverse Hills - B7F: Card Key 2",
+    "event": "e148",
+    "item_address": "0x0000014E",
+    "item_id": 847,
+    "flag_address": "0x0000BA3D",
+    "flag_bit": 3
+  },
+  {
+    "name": "Reverse Hills - B8F: Card Key 3",
+    "event": "e150",
+    "item_address": "0x000008CA",
+    "item_id": 848,
+    "flag_address": "0x0000BA3D",
+    "flag_bit": 5
+  },
+  {
+    "name": "Reverse Hills - B9F: Brown bottle",
+    "event": "e150",
+    "item_address": "0x00000CA2",
+    "item_id": 849,
+    "flag_address": "0x0000BA3D",
+    "flag_bit": 7
+  },
+  {
+    "name": "Reverse Hills - B9F: Card Key 4",
+    "event": "e150",
+    "item_address": "0x00000D2A",
+    "item_id": 850,
+    "flag_address": "0x0000BA3D",
+    "flag_bit": 7
+  },
+  {
+    "name": "Reverse Hills - B7F: Room behind security door",
+    "event": "e514",
+    "item_address": "0x00000CE6",
+    "item_id": 104,
+    "flag_address": "0x0000BAA0",
+    "flag_bit": 5
+  },
+  {
+    "name": "Kasumigaseki (BT) - Counter-Demon Force: South-west room",
+    "event": "e520",
+    "item_address": "0x000003BE",
+    "item_id": 6,
+    "flag_address": "0x0000BA8A",
+    "flag_bit": 6
+  },
+  {
+    "name": "Shinjuku - Underground Shelter A: Rusted Key",
+    "event": "e198",
+    "item_address": "0x00000202",
+    "item_id": 852,
+    "flag_address": "0x0000BA4C",
+    "flag_bit": 6
+  },
+  {
+    "name": "Ikebukuro - Underground Shelter: West room",
+    "event": "e523",
+    "item_address": "0x000002EA",
+    "item_id": 35,
+    "flag_address": "0x0000BB80",
+    "flag_bit": 5
+  },
+  {
+    "name": "Ikebukuro - Underground Shelter: East room",
+    "event": "e523",
+    "item_address": "0x0000023E",
+    "item_id": 35,
+    "flag_address": "0x0000BA8A",
+    "flag_bit": 5
   }
 ]
