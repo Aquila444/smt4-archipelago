@@ -2,12 +2,12 @@ import json
 from dataclasses import asdict
 
 from BaseClasses import ItemClassification
+from ..ap.locations import locations
+from ..ap.smt_types import SmtItem, SmtItemReward, SmtItemSource
 from ..config.config import DATA_DIR
 from ..game.items.item_table import item_table, ItemType
 from ..game.shops.shop_table import shop_table
 from ..game.treasure.treasure import loot_table, LootDrop
-from ..ap.locations import locations
-from ..ap.smt_types import SmtItem, SmtItemReward, SmtItemSource
 from ..utils.ids import IdGenerator
 
 classification_map = {
@@ -59,20 +59,6 @@ def export_items() -> list[SmtItem]:
     return smt_items
 
 
-def get_treasure_item_sources(item_id_to_item: dict[int, SmtItem]) -> list[SmtItemSource]:
-    item_sources = []
-
-    for location in locations:
-        if location.type == "treasure":
-            treasure = loot_table.get_treasure(location.game_id)
-            item_rewards = [map_drop(drop, item_id_to_item) for drop in treasure.drops]
-
-            item_source = SmtItemSource(location.name, item_rewards)
-            item_sources.append(item_source)
-
-    return item_sources
-
-
 def map_drop(drop: LootDrop, item_id_to_item: dict[int, SmtItem]) -> SmtItemReward:
     smt_item = item_id_to_item[drop.item_id]
 
@@ -87,12 +73,19 @@ def export_item_sources(smt_items: list[SmtItem]):
     for location in locations:
         item_rewards = []
         if location.type == "treasure":
-            treasure = loot_table.get_treasure(location.game_id)
+            treasure_id = location.properties["treasure_id"]
+            treasure = loot_table.get_treasure(treasure_id)
             item_rewards = [map_drop(drop, item_id_to_item) for drop in treasure.drops]
         elif location.type == "shop":
-            shop_index, item_index = [int(value) for value in location.game_id.split("-")]
-            shop_item = shop_table.get_shop_item(shop_index, item_index)
+            shop_id = location.properties["shop_id"]
+            shop_index = location.properties["shop_index"]
+            shop_item = shop_table.get_shop_item(shop_id, shop_index)
             smt_item = item_id_to_item[shop_item.item_id]
+            smt_item_reward = SmtItemReward(smt_item, drop_weight=100)
+            item_rewards = [smt_item_reward]
+        elif location.type == "event":
+            item_id = location.properties["item_id"]
+            smt_item = item_id_to_item[item_id]
             smt_item_reward = SmtItemReward(smt_item, drop_weight=100)
             item_rewards = [smt_item_reward]
 

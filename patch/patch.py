@@ -5,8 +5,8 @@ import struct
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from .patch_output import PatchOutput, PatchedLocation, ShopRandomization
-from .randomization import RandomizationTable, remote_ap_item_id, remote_ap_item_name
+from .patch_output import PatchOutput, remote_ap_item_id, remote_ap_item_name, ShopRandomization, \
+    ShopLocation
 from .rom import unpack_rom, build_rom
 from ..game.items.consumables import Consumable, ItemIcon, ConsumableTarget, ConsumableEffect
 from ..game.items.gear import GearType, Weapon, TargetType, StatusEffect, Element, WeaponType
@@ -20,12 +20,12 @@ if TYPE_CHECKING:
 
 
 def patch(rom_file_path: Path, patch_info: SMT4PatchInfo, target_path: Path) -> PatchOutput:
-    randomization_table = RandomizationTable(patch_info)
+    patch_output = PatchOutput.from_patch_info(patch_info)
 
-    return asyncio.run(patch_inner(rom_file_path, randomization_table, target_path))
+    return asyncio.run(patch_inner(rom_file_path, patch_output, target_path))
 
 
-async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTable, target_path: Path) -> PatchOutput:
+async def patch_inner(rom_file_path: Path, patch_output: PatchOutput, target_path: Path) -> PatchOutput:
     print("Unpacking rom.")
     await unpack_rom(rom_file_path)
 
@@ -34,21 +34,27 @@ async def patch_inner(rom_file_path: Path, randomization_table: RandomizationTab
     romfs_path = rom_file_path.parent / "ExtractedRomFS"
 
     patch_items(romfs_path)
-    patch_loot(romfs_path, randomization_table)
-    shop_randomization = patch_shops(romfs_path, randomization_table)
-
-    #patch_script(romfs_path, "e063", 0x000004F6, 1)
-    #patch_script(romfs_path, "e063", 0x00000542, 2)
+    patch_loot(romfs_path, patch_output)
+    shop_randomization = patch_shops(romfs_path, patch_output)
+    patch_events(romfs_path, patch_output)
 
     print("Finished applying patches.")
 
     print("Rebuilding rom.")
     await build_rom(rom_file_path, target_path)
 
-    return PatchOutput(shop_randomization, randomization_table.route)
+    return PatchOutput(shop_randomization, patch_output.treasure_randomization, patch_output.event_randomization,
+                       patch_output.route)
 
 
-def patch_script(romfs_path: Path, event: str, address: int, item_id: int):
+def patch_events(romfs_path: Path, patch_output: PatchOutput):
+    event_locations = patch_output.event_randomization.event_locations
+
+    for event_location in event_locations:
+        patch_event(romfs_path, event_location.event, event_location.item_address, event_location.game_item_id)
+
+
+def patch_event(romfs_path: Path, event: str, address: int, item_id: int):
     script_name = f"{event}.bf"
     script_path = romfs_path / "event" / event / script_name
 
@@ -64,15 +70,13 @@ def patch_script(romfs_path: Path, event: str, address: int, item_id: int):
         f.seek(address)
         f.write(new_value_bytes)
 
-    print()
 
-
-def patch_loot(romfs_path: Path, randomization_table: RandomizationTable):
-    randomized_locations = randomization_table.get_locations_by_type("treasure")
+def patch_loot(romfs_path: Path, patch_output: PatchOutput):
+    treasure_locations = patch_output.treasure_randomization.treasure_locations
     new_game_locations = {
-        randomized_location.game_location_id: map_loot_entry(int(randomized_location.game_location_id),
-                                                             randomized_location.game_item_id)
-        for randomized_location in randomized_locations
+        randomized_location.treasure_id: map_loot_entry(int(randomized_location.treasure_id),
+                                                        randomized_location.game_item_id)
+        for randomized_location in treasure_locations
     }
 
     loot_table.locations = loot_table.locations | new_game_locations
@@ -101,8 +105,8 @@ def patch_items(romfs_path: Path):
     item_table.to_file(romfs_path)
 
 
-def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> ShopRandomization:
-    randomized_locations = randomization_table.get_locations_by_type("shop")
+def patch_shops(romfs_path: Path, patch_output: PatchOutput) -> ShopRandomization:
+    shop_locations = patch_output.shop_randomization.shop_locations
 
     gear_items = item_table.get_category(ItemType.GEAR)
     unused_item_names = {"予備枠", "？？？"}
@@ -110,9 +114,8 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
 
     shop_randomizations = []
 
-    for randomized_location in randomized_locations:
+    for randomized_location in shop_locations:
         item_id = randomized_location.game_item_id
-        location_id = randomized_location.game_location_id
         ap_location_name = randomized_location.ap_location_name
         ap_item_name = randomized_location.ap_item_name
         player_name = randomized_location.ap_player_name
@@ -126,14 +129,15 @@ def patch_shops(romfs_path: Path, randomization_table: RandomizationTable) -> Sh
         else:
             final_item_id = item_id
 
-        shop_index, item_index = [int(value) for value in location_id.split("-")]
-        shop_item = shop_table.get_shop_item(shop_index, item_index)
+        shop_id = randomized_location.shop_id
+        shop_index = randomized_location.shop_index
+        shop_item = shop_table.get_shop_item(shop_id, shop_index)
         shop_item.item_id = final_item_id
 
-        shop_randomization = PatchedLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
-                                             randomized_location.ap_item_id, randomized_location.ap_game_name,
-                                             player_name,
-                                             location_id, final_item_id, is_remote_item)
+        shop_randomization = ShopLocation(ap_location_name, randomized_location.ap_location_id, ap_item_name,
+                                          randomized_location.ap_item_id, randomized_location.ap_game_name,
+                                          player_name, final_item_id, randomized_location.location_type, is_remote_item,
+                                          shop_id, shop_index)
         shop_randomizations.append(shop_randomization)
 
     shop_table.to_file(romfs_path)

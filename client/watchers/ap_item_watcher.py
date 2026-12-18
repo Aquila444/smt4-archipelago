@@ -1,7 +1,7 @@
 import asyncio
 
 from ..inventory_handler import InventoryHandler
-from ...patch.randomization import remote_ap_item_id
+from ...patch.patch_output import remote_ap_item_id
 
 
 async def watch(inventory_handler: InventoryHandler) -> None:

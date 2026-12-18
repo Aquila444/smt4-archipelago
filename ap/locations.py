@@ -1,16 +1,9 @@
 from __future__ import annotations
 
 from BaseClasses import Location
-from ..config.config import GAME_NAME
 from .smt_types import SmtLocation
+from ..config.config import GAME_NAME
 from ..utils.utils import load_data_file_as_json
-
-blacklisted_locations = {
-    "Usetan / Harajuku Police Station / Kabuto Shrine: Dead hunter",
-    "Yoroi shrine / Cameron Building / Bikkuri Camera: Dead hunter",
-    "Yodogawa Camera / Jujo Base / Kiou Shrine / Camp Meguro: Dead hunter",
-    "Kiba Storage: Dead hunter"
-}
 
 
 def create_all_locations(world) -> None:
@@ -18,10 +11,7 @@ def create_all_locations(world) -> None:
 
 
 def create_regular_locations(world) -> None:
-    filtered_locations = [location for location in locations if
-                          location.subtype != "relic" and location.name not in blacklisted_locations]
-
-    for smt_location in filtered_locations:
+    for smt_location in locations:
         try:
             region = world.get_region(smt_location.region)
 

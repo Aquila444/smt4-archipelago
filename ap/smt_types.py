@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from typing_extensions import Any
+
 
 @dataclass
 class SmtItemSource:
@@ -77,11 +79,9 @@ class SmtEntrance:
 class SmtLocation:
     name: str
     archipelago_id: int
-    game_id: str
     region: str
     type: str
-    subtype: str
-    flag: str
+    properties: dict[str, Any]
 
     @classmethod
     def from_dict(cls, data: dict) -> SmtLocation:
