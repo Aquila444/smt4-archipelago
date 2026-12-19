@@ -5,7 +5,7 @@ from pathlib import Path
 
 from NetUtils import NetworkItem
 from settings import get_settings
-from . import treasure_watcher, ap_item_watcher, shop_watcher, alignment_watcher, quest_watcher
+from . import treasure_watcher, ap_item_watcher, shop_watcher, alignment_watcher, quest_watcher, event_watcher
 from ..inventory_handler import InventoryHandler
 from ..item_tracker import ReceivedSmtItem, ItemTracker
 from ..location_tracker import LocationTracker
@@ -49,12 +49,13 @@ class GameWatcher:
         check_completed = lambda x, y: self.check_game_completed(x, y, target_cutscene)
         asyncio.create_task(memory_handler(cutscene_address, cutscene_length, check_completed))
 
-        asyncio.create_task(treasure_watcher.watch(self.location_tracker))
+        asyncio.create_task(treasure_watcher.watch(self.location_tracker, self.patch_output.treasure_randomization))
         asyncio.create_task(
             shop_watcher.watch(self.location_tracker, self.inventory_handler, self.patch_output.shop_randomization))
         asyncio.create_task(ap_item_watcher.watch(self.inventory_handler))
         asyncio.create_task(alignment_watcher.watch(self.patch_output.route))
         asyncio.create_task(quest_watcher.watch())
+        asyncio.create_task(event_watcher.watch(self.location_tracker, self.patch_output.event_randomization))
 
     async def check_game_completed(self, previous_bytes: bytes, current_bytes: bytes, target_cutscene: str) -> None:
         try:

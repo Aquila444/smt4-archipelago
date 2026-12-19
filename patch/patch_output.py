@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING
+from collections import defaultdict
 
 import orjson
 
@@ -156,6 +157,19 @@ class EventRandomization:
     def __init__(self, event_locations: list[EventLocation]):
         self.event_locations = event_locations
 
+        self.flag_to_location = defaultdict(list)
+        for location in self.event_locations:
+            key = self._get_flag_key(location.flag_address, location.flag_bit)
+            self.flag_to_location[key].append(location)
+
+    def get_location_from_flag(self, flag_address: int, flag_bit: int) -> list[EventLocation]:
+        key = self._get_flag_key(flag_address, flag_bit)
+
+        return self.flag_to_location.get(key, [])
+
+    def _get_flag_key(self, flag_address: int, flag_bit: int) -> str:
+        return f"{flag_address}-{flag_bit}"
+
     @classmethod
     def from_dict(cls, data: dict) -> EventRandomization:
         event_locations = [EventLocation(**location) for location in data["event_locations"]]
@@ -175,12 +189,11 @@ class EventRandomization:
             properties = ap_location.properties
             event = properties["event"]
             item_address = properties["item_address"]
-            item_id = properties["item_id"]
             flag_address = properties["flag_address"]
             flag_bit = properties["flag_bit"]
             reverse_flag = properties["reverse_flag"]
 
-            event_location = EventLocation(**vars(location), event=event, item_address=item_address, item_id=item_id,
+            event_location = EventLocation(**vars(location), event=event, item_address=item_address,
                                            flag_address=flag_address, flag_bit=flag_bit, reverse_flag=reverse_flag)
             event_locations.append(event_location)
 
@@ -217,7 +230,6 @@ class TreasureLocation(PatchedLocation):
 class EventLocation(PatchedLocation):
     event: str
     item_address: int
-    item_id: int
     flag_address: int
     flag_bit: int
     reverse_flag: bool

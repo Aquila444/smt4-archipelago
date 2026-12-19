@@ -4,9 +4,9 @@ from itertools import batched
 from ...emulator.memory import memory_handler
 from ...game.quests.quests import quest_table
 
-game_state_address = 0x8291b4c
+game_state_address = 0x8291B80
 
-quest_offset = 0x0000BC28 + 52
+quest_offset = 0x0000BC28
 quest_address = game_state_address + quest_offset
 quest_section_length = 920
 

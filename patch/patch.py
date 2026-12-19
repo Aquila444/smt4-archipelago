@@ -58,14 +58,14 @@ def patch_event(romfs_path: Path, event: str, address: int, item_id: int):
     script_name = f"{event}.bf"
     script_path = romfs_path / "event" / event / script_name
 
-    print(f"Modifying script at {script_path}")
+    #print(f"Modifying script at {script_path}")
 
     new_value_bytes = struct.pack("<H", item_id)
 
     with open(script_path, "r+b") as f:
         f.seek(address)
         current_value = int.from_bytes(f.read(2), "little")
-        print(f"Setting item id from {current_value} to {item_id}")
+        #print(f"Setting item id from {current_value} to {item_id}")
 
         f.seek(address)
         f.write(new_value_bytes)

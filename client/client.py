@@ -50,7 +50,6 @@ class SMT4Context(CommonContext):
 
             try:
                 checked_location = await asyncio.wait_for(self.game_watcher.get_location(), 1)
-                print(f"Got location from game {checked_location}")
 
                 await self.check_locations({checked_location})
                 print(f"Sent location to server: {checked_location}")

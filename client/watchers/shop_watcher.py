@@ -4,10 +4,6 @@ from ..inventory_handler import InventoryHandler
 from ..location_tracker import LocationTracker
 from ...patch.patch_output import ShopRandomization
 
-inventory_address = 0x829b474
-inventory_length = 3913
-
-
 async def watch(location_tracker: LocationTracker,
                 inventory_handler: InventoryHandler,
                 shop_randomization: ShopRandomization):

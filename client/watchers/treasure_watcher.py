@@ -2,9 +2,9 @@ from ..location_tracker import LocationTracker
 from ...emulator.memory import memory_handler
 from ...patch.patch_output import TreasureRandomization
 
-game_state_address = 0x8291b4c
+game_state_address = 0x8291B80
 
-treasure_state_offset = 0x0000B080 + 52
+treasure_state_offset = 0x0000B080
 treasure_state_address = game_state_address + treasure_state_offset
 treasure_section_length = 160
 
